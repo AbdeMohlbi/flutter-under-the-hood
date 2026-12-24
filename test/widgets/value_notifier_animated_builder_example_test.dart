@@ -3,51 +3,65 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  testWidgets('counter increments when button is pressed', (tester) async {
-    await tester.pumpWidget(const MaterialApp(home: CounterIncrementExample()));
+  group('ValueNotifierAnimatedBuilderExample sanity checks', () {
+    setUp(() {
+      ValueNotifierAnimatedBuilderExampleWatcher.setToZero();
+    });
 
-    expect(find.text('Counter: 0'), findsOneWidget);
+    tearDown(() {
+      ValueNotifierAnimatedBuilderExampleWatcher.setToZero();
+    });
 
-    await tester.tap(find.text('Increment'));
-    await tester.pump();
+    testWidgets('counter increments when button is pressed', (tester) async {
+      await tester.pumpWidget(
+        const MaterialApp(home: CounterIncrementExample()),
+      );
 
-    expect(find.text('Counter: 1'), findsOneWidget);
+      expect(find.text('Counter: 0'), findsOneWidget);
 
-    await tester.tap(find.text('Increment'));
-    await tester.pump();
+      await tester.tap(find.text('Increment'));
+      await tester.pump();
 
-    expect(find.text('Counter: 2'), findsOneWidget);
-  });
+      expect(find.text('Counter: 1'), findsOneWidget);
 
-  testWidgets('only AnimatedBuilder rebuilds when counter changes', (
-    tester,
-  ) async {
-    await tester.pumpWidget(const MaterialApp(home: CounterIncrementExample()));
+      await tester.tap(find.text('Increment'));
+      await tester.pump();
 
-    expect(ValueNotifierAnimatedBuilderExampleWatcher.fullBuildsCount, 1);
-    expect(
-      ValueNotifierAnimatedBuilderExampleWatcher.animatedBuilderBuildsCount,
-      1,
-    );
+      expect(find.text('Counter: 2'), findsOneWidget);
+    });
 
-    await tester.tap(find.text('Increment'));
-    await tester.pump();
+    testWidgets('only AnimatedBuilder rebuilds when counter changes', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        const MaterialApp(home: CounterIncrementExample()),
+      );
 
-    expect(ValueNotifierAnimatedBuilderExampleWatcher.fullBuildsCount, 1);
-    expect(
-      ValueNotifierAnimatedBuilderExampleWatcher.animatedBuilderBuildsCount,
-      2,
-    );
+      expect(ValueNotifierAnimatedBuilderExampleWatcher.fullBuildsCount, 1);
+      expect(
+        ValueNotifierAnimatedBuilderExampleWatcher.animatedBuilderBuildsCount,
+        1,
+      );
 
-    expect(find.text('Counter: 1'), findsOneWidget);
+      await tester.tap(find.text('Increment'));
+      await tester.pump();
 
-    await tester.tap(find.text('Increment'));
-    await tester.pump();
+      expect(ValueNotifierAnimatedBuilderExampleWatcher.fullBuildsCount, 1);
+      expect(
+        ValueNotifierAnimatedBuilderExampleWatcher.animatedBuilderBuildsCount,
+        2,
+      );
 
-    expect(ValueNotifierAnimatedBuilderExampleWatcher.fullBuildsCount, 1);
-    expect(
-      ValueNotifierAnimatedBuilderExampleWatcher.animatedBuilderBuildsCount,
-      3,
-    );
+      expect(find.text('Counter: 1'), findsOneWidget);
+
+      await tester.tap(find.text('Increment'));
+      await tester.pump();
+
+      expect(ValueNotifierAnimatedBuilderExampleWatcher.fullBuildsCount, 1);
+      expect(
+        ValueNotifierAnimatedBuilderExampleWatcher.animatedBuilderBuildsCount,
+        3,
+      );
+    });
   });
 }

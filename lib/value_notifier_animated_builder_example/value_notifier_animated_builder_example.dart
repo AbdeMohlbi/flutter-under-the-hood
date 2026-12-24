@@ -72,6 +72,10 @@ class _CounterIncrementExampleState extends State<CounterIncrementExample> {
 sealed class ValueNotifierAnimatedBuilderExampleWatcher {
   static int _fullBuildsCount = 0;
   static int _animatedBuilderBuildsCount = 0;
+  static void setToZero() {
+    _fullBuildsCount = 0;
+    _animatedBuilderBuildsCount = 0;
+  }
 
   static void increaseFullBuildsCount() => _fullBuildsCount++;
   static void increaseAnimatedBuilderBuildsCount() =>
