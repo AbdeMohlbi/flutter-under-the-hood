@@ -57,7 +57,7 @@ This repository contains practical examples of using different techniques in Flu
 
 - [fuse_welcome_screen](lib/fuse_welcome_screen/)
     - [fuse_welcome_screen](https://github.com/ksokolovskyi/fuse_welcome_screen) original author @ksokolovskyi.
-    - An animated login screen that shows how to use a combination of [MultiChildLayoutDelegate], [CustomPainter], [CustomMultiChildLayout] to create custom animations.
+    - An animated login screen that shows how to use a combination of `MultiChildLayoutDelegate`, `CustomPainter`, `CustomMultiChildLayout` to create custom animations.
 
     
 ### Tests
