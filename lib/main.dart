@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 
+import 'fuse_welcome_screen/fuse_welcome_screen.dart';
 import 'animated_nullable_listenable_builder/animated_nullable_listenable_builder.dart';
 import 'chat_app_conversation_view_app/chat_app_conversation_view_app.dart';
 import 'custom_painter_usage/bounded_progress_painter.dart';
@@ -23,6 +24,7 @@ const widgets = [
   SmileyFaceWithTextApp(),
   StarPainterApp(),
   ValueNotifierAnimatedBuilderExample(),
+  FuseWelcomeScreen(),
 ];
 
 final nonConstWidgets = [HttpUsage(repository: UserRepositoryImpl())];
