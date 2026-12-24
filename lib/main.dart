@@ -25,9 +25,9 @@ const widgets = [
   StarPainterApp(),
   ValueNotifierAnimatedBuilderExample(),
   FuseWelcomeScreen(),
+  HttpUsage(),
 ];
 
-final nonConstWidgets = [HttpUsage(repository: UserRepositoryImpl())];
 void main() {
   runApp(widgets.last);
 }

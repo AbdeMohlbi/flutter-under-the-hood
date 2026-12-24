@@ -4,15 +4,15 @@ import 'package:material_ui/material_ui.dart';
 import 'package:http/http.dart' as http;
 
 class HttpUsage extends StatelessWidget {
-  final UserRepository repository;
+  final UserRepository? repository;
 
-  const HttpUsage({super.key, required this.repository});
+  const HttpUsage({super.key, this.repository});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: PostsPage(repository: repository),
+      home: PostsPage(repository: repository ?? UserRepositoryImpl()),
     );
   }
 }
